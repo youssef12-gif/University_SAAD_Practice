@@ -1,0 +1,17 @@
+name: Github actions demo
+on: push
+jobs: 
+   Explore-Github-actions:
+     runs-on: ubuntu-latest
+     steps:
+      - name: Print the triggering event
+        run: echo "The job was  triggrered by ${{ github.event_name }}."
+      - name: Print the OS of the runner
+        run: "This job is running on ${{ runner.os }}."
+      - name: Print the branch name that the workflow is running on
+        run: echo "The woorkflow is running on the ${{ gitnub.ref }}."
+      - name: Checkout the repository actions
+        uses: actions/chekckout@v4
+      - run: echo "Cloning the ${{ github .repository }} repository."
+      - name: List files in the repository
+        run: ls ${{ github.workspace }}
