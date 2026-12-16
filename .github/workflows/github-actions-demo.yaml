@@ -1,17 +1,26 @@
+
 name: Github actions demo
+
 on: push
-jobs: 
-   Explore-Github-actions:
-     runs-on: ubuntu-latest
-     steps:
+
+jobs:
+  Explore-Github-actions:
+    runs-on: ubuntu-latest
+
+    steps:
       - name: Print the triggering event
-        run: echo "The job was  triggrered by ${{ github.event_name }}."
+        run: echo "The job was triggered by ${{ github.event_name }}."
+
       - name: Print the OS of the runner
-        run: "This job is running on ${{ runner.os }}."
+        run: echo "This job is running on ${{ runner.os }}."
+
       - name: Print the branch name that the workflow is running on
-        run: echo "The woorkflow is running on the ${{ github.ref }}."
+        run: echo "The workflow is running on the ${{ github.ref }}."
+
       - name: Checkout the repository actions
         uses: actions/checkout@v4
-      - run: echo "Cloning the ${{ github .repository }} repository."
+
+      - run: echo "Cloning the ${{ github.repository }} repository."
+
       - name: List files in the repository
-        run: ls ${{ github.workspace }}
+        run: ls "${{ github.workspace }}"
