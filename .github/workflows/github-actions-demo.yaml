@@ -11,7 +11,7 @@ jobs:
       - name: Print the branch name that the workflow is running on
         run: echo "The woorkflow is running on the ${{ github.ref }}."
       - name: Checkout the repository actions
-        uses: actions/chekckout@v4
+        uses: actions/checkout@v4
       - run: echo "Cloning the ${{ github .repository }} repository."
       - name: List files in the repository
         run: ls ${{ github.workspace }}
