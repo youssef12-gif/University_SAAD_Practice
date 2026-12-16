@@ -9,7 +9,7 @@ jobs:
       - name: Print the OS of the runner
         run: "This job is running on ${{ runner.os }}."
       - name: Print the branch name that the workflow is running on
-        run: echo "The woorkflow is running on the ${{ gitnub.ref }}."
+        run: echo "The woorkflow is running on the ${{ github.ref }}."
       - name: Checkout the repository actions
         uses: actions/chekckout@v4
       - run: echo "Cloning the ${{ github .repository }} repository."
